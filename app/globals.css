@@ -1,0 +1,99 @@
+/* =============================================================
+   globals.css — nicotinepouches.co.nz
+   Import order matters. Do not reorder.
+   ============================================================= */
+
+/* 1. Tailwind v4 base (CSS-first, no tailwind.config.ts) */
+@import 'tailwindcss';
+
+/* 2. Design tokens — CSS custom properties */
+@import '../design-handoff/tokens.css';
+
+/* 3. Tailwind @theme block — maps tokens to utility classes */
+@import '../design-handoff/theme.css';
+
+/* =============================================================
+   4. Font variable overrides — connects next/font loaded faces
+   to the tokens so utilities like font-display work correctly.
+   ============================================================= */
+:root {
+  --font-display: var(--font-fraunces, 'Fraunces', Georgia, 'Times New Roman', serif);
+  --font-body: var(--font-geist, 'Geist', system-ui, -apple-system, sans-serif);
+  --font-mono: var(--font-geist-mono, 'Geist Mono', ui-monospace, 'SF Mono', monospace);
+}
+
+/* =============================================================
+   5. Base layer — opinionated element defaults
+   ============================================================= */
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Never remove focus rings — only restyle them */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Skip-to-content link — always present, visible on focus */
+  .skip-link {
+    position: absolute;
+    top: -9999px;
+    left: 1rem;
+    z-index: 9999;
+    background: var(--color-accent);
+    color: var(--color-cream);
+    padding: 0.75rem 1.5rem;
+    font-size: var(--fs-body-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Body text floor — never below 17px (enforced in tokens) */
+  body {
+    min-height: 100svh;
+  }
+
+  /* Anchor defaults — no blue, use ink */
+  a {
+    color: inherit;
+    text-decoration-color: var(--color-stone-300);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+
+  /* Heading defaults — Fraunces, tight leading */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'opsz' 144,
+      'SOFT' 30,
+      'WONK' 0;
+    font-weight: 400;
+    line-height: var(--lh-h);
+    letter-spacing: var(--ls-h);
+    color: var(--color-ink);
+  }
+}
+
+/* =============================================================
+   6. Page-specific and utility layers go below this line
+   ============================================================= */

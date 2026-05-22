@@ -1,0 +1,178 @@
+[
+  {
+    "slug": "zyn",
+    "name": "ZYN",
+    "manufacturer": "Swedish Match",
+    "country": "Sweden",
+    "ownedBy": "Philip Morris International",
+    "foundedYear": 2014,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.zyn.com"
+  },
+  {
+    "slug": "velo",
+    "name": "VELO",
+    "manufacturer": "British American Tobacco",
+    "country": "Sweden",
+    "ownedBy": "British American Tobacco",
+    "foundedYear": 2019,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.velo.com"
+  },
+  {
+    "slug": "on",
+    "name": "On!",
+    "manufacturer": "Helix Innovations",
+    "country": "United States",
+    "ownedBy": "Altria Group",
+    "foundedYear": 2018,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.on.com"
+  },
+  {
+    "slug": "pablo",
+    "name": "Pablo",
+    "manufacturer": "GN Tobacco Sweden AB",
+    "country": "Sweden",
+    "ownedBy": "GN Tobacco",
+    "foundedYear": 2020,
+    "positioning": "extra-strong",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "killa",
+    "name": "Killa",
+    "manufacturer": "Another Snus Factory AB",
+    "country": "Sweden",
+    "ownedBy": "Another Snus Factory",
+    "foundedYear": 2019,
+    "positioning": "extra-strong",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "white-fox",
+    "name": "White Fox",
+    "manufacturer": "GN Tobacco Sweden AB",
+    "country": "Sweden",
+    "ownedBy": "GN Tobacco",
+    "foundedYear": 2019,
+    "positioning": "premium",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "skruf",
+    "name": "Skruf",
+    "manufacturer": "Skruf Snus AB",
+    "country": "Sweden",
+    "ownedBy": "Imperial Brands",
+    "foundedYear": 2003,
+    "positioning": "premium",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.skruf.com"
+  },
+  {
+    "slug": "loop",
+    "name": "Loop",
+    "manufacturer": "FiedlerMyrstad",
+    "country": "Norway",
+    "ownedBy": "FiedlerMyrstad",
+    "foundedYear": 2019,
+    "positioning": "premium",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.loopnicotine.com"
+  },
+  {
+    "slug": "nordic-spirit",
+    "name": "Nordic Spirit",
+    "manufacturer": "JTI Sweden AB",
+    "country": "Sweden",
+    "ownedBy": "Japan Tobacco International",
+    "foundedYear": 2018,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.nordicspirit.com"
+  },
+  {
+    "slug": "siberia",
+    "name": "Siberia",
+    "manufacturer": "GN Tobacco Sweden AB",
+    "country": "Sweden",
+    "ownedBy": "GN Tobacco",
+    "foundedYear": 2009,
+    "positioning": "extra-strong",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "ace",
+    "name": "ACE",
+    "manufacturer": "Ministry of Snus",
+    "country": "Sweden",
+    "ownedBy": "Ministry of Snus",
+    "foundedYear": 2019,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "alp",
+    "name": "ALP",
+    "manufacturer": "Axelia Partners",
+    "country": "Sweden",
+    "ownedBy": "Axelia Partners",
+    "foundedYear": 2022,
+    "positioning": "premium",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "rogue",
+    "name": "Rogue",
+    "manufacturer": "Rogue Nicotine",
+    "country": "United States",
+    "ownedBy": "Rogue Nicotine",
+    "foundedYear": 2018,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": "https://www.roguenicotine.com"
+  },
+  {
+    "slug": "volt",
+    "name": "Volt",
+    "manufacturer": "Another Snus Factory AB",
+    "country": "Sweden",
+    "ownedBy": "Another Snus Factory",
+    "foundedYear": 2021,
+    "positioning": "mainstream",
+    "defaultNicotineSource": "tobacco-derived",
+    "officialWebsite": null
+  },
+  {
+    "slug": "77",
+    "name": "77",
+    "manufacturer": "Twentyfour AB",
+    "country": "Sweden",
+    "ownedBy": "Twentyfour AB",
+    "foundedYear": 2020,
+    "positioning": "niche",
+    "defaultNicotineSource": null,
+    "_note": "Mixed: some SKUs are tobacco-derived, some synthetic. No brand-level default. Every product must be classified individually via the pipeline."
+  },
+  {
+    "slug": "fre",
+    "name": "FRE",
+    "manufacturer": "Swedish Match",
+    "country": "Sweden",
+    "ownedBy": "Philip Morris International",
+    "foundedYear": 2021,
+    "positioning": "mainstream",
+    "defaultNicotineSource": null,
+    "_note": "Mixed: some SKUs tobacco-derived, some synthetic. No brand-level default. Classify individually."
+  }
+]

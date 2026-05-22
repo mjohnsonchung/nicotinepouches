@@ -1,0 +1,198 @@
+/* ===================================================================
+   Tailwind v4 — theme tokens
+   Maps the CSS variables in tokens.css to Tailwind utility classes.
+   Import order in globals.css:
+     @import "tailwindcss";
+     @import "./tokens.css";
+     @import "./theme.css";
+   =================================================================== */
+
+@theme inline {
+  /* --------- COLOURS --------- */
+  --color-cream: var(--color-cream);
+  --color-paper: var(--color-paper);
+  --color-stone-100: var(--color-stone-100);
+  --color-stone-300: var(--color-stone-300);
+  --color-stone-500: var(--color-stone-500);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-warm: var(--color-accent-warm);
+  --color-alert: var(--color-alert);
+  --color-alert-soft: var(--color-alert-soft);
+
+  /* --------- FONTS --------- */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* --------- TYPE SCALE --------- */
+  --text-eyebrow: var(--fs-eyebrow); /* 12px */
+  --text-caption: var(--fs-caption); /* 13px */
+  --text-body-sm: var(--fs-body-sm); /* 15px */
+  --text-body: var(--fs-body); /* 17px */
+  --text-lead: var(--fs-lead); /* 20px */
+  --text-h5: var(--fs-h5); /* 18px */
+  --text-h4: var(--fs-h4); /* 22px */
+  --text-h3: var(--fs-h3); /* 28px */
+  --text-h2: var(--fs-h2); /* 36px */
+  --text-h1: var(--fs-h1); /* 48px */
+  --text-display-s: var(--fs-display-s); /* 40px */
+  --text-display-m: var(--fs-display-m); /* 56px */
+  --text-display-l: var(--fs-display-l); /* 72px */
+  --text-display-xl: var(--fs-display-xl); /* 104px */
+
+  /* --------- SPACING --------- */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-11: var(--space-11);
+
+  /* --------- BREAKPOINTS (Tailwind v4 syntax) --------- */
+  --breakpoint-sm: var(--bp-sm);
+  --breakpoint-md: var(--bp-md);
+  --breakpoint-lg: var(--bp-lg);
+  --breakpoint-xl: var(--bp-xl);
+  --breakpoint-2xl: var(--bp-2xl);
+
+  /* --------- LAYOUT --------- */
+  --container-max: var(--max-content);
+  --container-prose: var(--max-prose);
+
+  /* --------- MOTION --------- */
+  --ease-premium: var(--ease);
+  --duration-fast: var(--dur-fast);
+  --duration-base: var(--dur-base);
+  --duration-slow: var(--dur-slow);
+
+  /* --------- RADII --------- */
+  --radius-DEFAULT: var(--radius-0);
+  --radius-sm: var(--radius-sm);
+}
+
+/* ===================================================================
+   Editorial primitives — use these as Tailwind plugins or shortcuts.
+   They appear constantly in the reference HTML.
+   =================================================================== */
+
+@layer components {
+  /* Eyebrow — kicker label on every section */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--fs-eyebrow);
+    line-height: 1.3;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-stone-500);
+    font-weight: 500;
+  }
+
+  /* Fraunces utility — every display use needs the axes set */
+  .fr {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'opsz' 144,
+      'SOFT' 30;
+    font-weight: 400;
+  }
+  .fr-ital {
+    font-style: italic;
+    font-variation-settings:
+      'opsz' 144,
+      'SOFT' 50;
+  }
+
+  /* Mono utility — for specs, numerals, micro-typography */
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: var(--ls-mono);
+  }
+
+  /* Primary button — accent fill, cream text, no radius */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    min-height: 56px;
+    background: var(--color-accent);
+    color: var(--color-cream);
+    text-decoration: none;
+    border: 1px solid var(--color-accent);
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Secondary button — ink border, ink text, cream fill */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    min-height: 56px;
+    background: transparent;
+    color: var(--color-ink);
+    text-decoration: none;
+    border: 1px solid var(--color-ink);
+    transition:
+      background var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  /* Ghost button — text only, underline on hover */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-ink);
+    padding: 0 0 0.5rem 0;
+    text-decoration: none;
+    min-height: 44px;
+    transition: gap var(--dur-base) var(--ease);
+  }
+  .btn-ghost:hover {
+    gap: 1.25rem;
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+}

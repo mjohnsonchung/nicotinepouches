@@ -1,0 +1,51 @@
+{
+  "_comment": "Per-brand retailer URLs to scrape. Add more brands and retailers as the pipeline is validated.",
+  "_note": "Start with zyn × 2 retailers for the first smoke-test run. Expand after pipeline is proven.",
+  "zyn": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/zyn/",
+      "shipsToNz": true
+    },
+    {
+      "retailer": "northerner",
+      "url": "https://www.northerner.com/uk/all-nicotine-pouches/zyn",
+      "shipsToNz": true
+    }
+  ],
+  "velo": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/velo/",
+      "shipsToNz": true
+    }
+  ],
+  "on": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/on/",
+      "shipsToNz": true
+    }
+  ],
+  "pablo": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/pablo/",
+      "shipsToNz": true
+    }
+  ],
+  "killa": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/killa/",
+      "shipsToNz": true
+    }
+  ],
+  "white-fox": [
+    {
+      "retailer": "snusdaddy",
+      "url": "https://www.snusdaddy.com/nicotine-pouches/white-fox/",
+      "shipsToNz": true
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+/* ===================================================================
+   nicotinepouches.co.nz — design tokens
+   Drop into app/globals.css (or import from there).
+   Tailwind v4 picks these up via theme.css (@theme inline { ... }).
+   =================================================================== */
+
+:root {
+  /* --------- COLOUR --------- */
+
+  /* Neutrals — 80% of every surface */
+  --color-cream: #f6f2ea; /* primary background, warm off-white */
+  --color-paper: #fbf8f1; /* card / panel background, lighter */
+  --color-stone-100: #e8e2d5; /* dividers, subtle surface */
+  --color-stone-300: #c2b9a6; /* borders, disabled state */
+  --color-stone-500: #8b8273; /* secondary text */
+  --color-ink: #1a1816; /* primary text, near-black */
+  --color-ink-soft: #2e2a26; /* less-emphasised dark text */
+
+  /* Accent — 5% of surface, reserved for primary CTAs + key links */
+  --color-accent: #2c3e2e; /* deep forest green */
+  --color-accent-hover: #1f2d20; /* hover state */
+  --color-accent-soft: #e6ebe2; /* tint for backgrounds */
+  --color-accent-warm: #7bae7e; /* footer/dark surface accent only */
+
+  /* Functional */
+  --color-alert: #8b2e2e; /* legal / strong warnings */
+  --color-alert-soft: #f1e4e2; /* alert background */
+  --color-success: #3b5f3d; /* confirmations (rare) */
+  --color-info: #4a5b70; /* informational notes (rare) */
+
+  /* --------- TYPOGRAPHY --------- */
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Fraunces variable axes — defaults */
+  --fraunces-soft: 30;
+  --fraunces-soft-ital: 50;
+  --fraunces-opsz-disp: 144;
+  --fraunces-opsz-body: 14;
+
+  /* Type scale (modular 1.25, rooted at 17px body) */
+  --fs-display-xl: 6.5rem; /* 104px — hero alt */
+  --fs-display-l: 4.5rem; /* 72px — hero h1 desktop */
+  --fs-display-m: 3.5rem; /* 56px */
+  --fs-display-s: 2.5rem; /* 40px — mobile hero */
+  --fs-h1: 3rem; /* 48px */
+  --fs-h2: 2.25rem; /* 36px */
+  --fs-h3: 1.75rem; /* 28px */
+  --fs-h4: 1.375rem; /* 22px */
+  --fs-h5: 1.125rem; /* 18px */
+  --fs-lead: 1.25rem; /* 20px — article intros */
+  --fs-body: 1.0625rem; /* 17px — default reading size */
+  --fs-body-sm: 0.9375rem; /* 15px */
+  --fs-caption: 0.8125rem; /* 13px */
+  --fs-eyebrow: 0.75rem; /* 12px uppercase tracked */
+
+  /* Line heights */
+  --lh-display: 0.95;
+  --lh-h: 1.1;
+  --lh-body: 1.6; /* non-negotiable for body */
+  --lh-tight: 1.3;
+
+  /* Letter spacing */
+  --ls-display: -0.025em;
+  --ls-h: -0.01em;
+  --ls-eyebrow: 0.08em;
+  --ls-mono: 0.04em;
+
+  /* --------- SPACING (8px base) --------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-9: 6rem; /* 96px */
+  --space-10: 8rem; /* 128px */
+  --space-11: 10rem; /* 160px */
+
+  /* --------- LAYOUT --------- */
+  --max-content: 90rem; /* 1440px — outer cap */
+  --max-canonical: 80rem; /* 1280px — original brief value */
+  --max-prose: 41.25rem; /* 660px — reading column */
+  --gutter: 2rem; /* 32px */
+  --pad-desktop: 3rem; /* 48px outer padding desktop */
+  --pad-tablet: 2rem; /* 32px outer padding tablet */
+  --pad-mobile: 1.25rem; /* 20px outer padding mobile */
+
+  /* Breakpoints (for media queries — values match the reference HTML) */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* --------- BORDERS & RADII --------- */
+  --border-hair: 1px solid var(--color-stone-100);
+  --border-1: 1px solid var(--color-stone-300);
+  --border-strong: 1px solid var(--color-ink);
+  --border-accent: 1px solid var(--color-accent);
+  --border-alert: 1px solid var(--color-alert);
+  --radius-0: 0; /* default — no rounding */
+  --radius-sm: 2px; /* used very rarely */
+
+  /* --------- MOTION --------- */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 600ms;
+
+  /* --------- ELEVATION --------- */
+  /* No shadows. Use border + whitespace.  --shadow-* tokens are
+     defined as `none` here so any third-party styles that expect
+     shadow tokens fail soft instead of bringing back drop shadows. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  /* --------- COMPONENT-SPECIFIC --------- */
+  --header-height: 72px; /* sticky header total */
+  --strip-height: 30px; /* R18 strip */
+  --mobile-cta-height: 56px; /* product detail sticky CTA */
+}
+
+/* Reduced motion — respect the user */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

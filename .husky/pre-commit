@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Run lint-staged on staged files before every commit.
+# Fails the commit if ESLint or Prettier find issues.
+pnpm lint-staged
