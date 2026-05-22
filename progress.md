@@ -106,21 +106,54 @@ public/icons/
 
 ---
 
+## Post-Phase 0 additions (22 May 2026)
+
+Work completed after Phase 0 commit while provisioning infrastructure.
+
+### Credentials & infrastructure provisioned
+
+- Sanity project `iux2cfuv` created · credentials in `.env.local`
+- Neon Postgres provisioned (ap-southeast-2) · pooled + unpooled URLs in `.env.local`
+- GitHub remote added: `mjohnsonchung/nicotinepouches`
+
+### Sentry error monitoring
+
+**Commits:** `a223f7e`, `a201819`, `3e1666f`
+
+- `@sentry/nextjs@^10` installed
+- `instrumentation.ts` — server + edge `Sentry.init()` via Next.js `register()` hook (v10 pattern)
+- `instrumentation-client.ts` — client `Sentry.init()` with Session Replay + `onRouterTransitionStart` export for navigation tracing
+- `app/global-error.tsx` — top-level error boundary that captures via `Sentry.captureException`
+- `next.config.ts` — wrapped with `withSentryConfig` (org: `anidealab`, project: `javascript-nextjs`, tunnel: `/monitoring`, source map upload wired to `SENTRY_AUTH_TOKEN`)
+- `app/sentry-example-page/page.tsx` + `app/api/sentry-example-api/route.ts` — test pages for onboarding verification (delete before launch)
+- `.gitignore` — `.env.sentry-build-plugin` and wizard error logs ignored
+
+**Still needed (user action):**
+
+| Item                     | Where                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SENTRY_DSN` | sentry.io → Settings → Projects → javascript-nextjs → Client Keys                    |
+| `SENTRY_AUTH_TOKEN`      | sentry.io → Settings → Auth Tokens → Create (scopes: `project:releases`, `org:read`) |
+
+Add both to `.env.local` and to Vercel environment variables.
+
+---
+
 ## Phase 0 — Outstanding (user actions required)
 
 These cannot be done by Claude Code — they require your accounts and credentials.
 
-| Task                            | Status     | Notes                                                                                                                                                                               |
-| ------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Register `nicotinepouch.co.nz`  | ⏳ Pending | Defensive redirect domain. Set up 301 to `nicotinepouches.co.nz` via Cloudflare page rule once registered.                                                                          |
-| Cloudflare DNS for both domains | ⏳ Pending | A record → Vercel IP; CNAME www; SPF/DMARC TXT; see Section 3.2 of dev plan                                                                                                         |
-| GitHub repo                     | ✅ Done    | Repo: `mjohnsonchung/nicotinepouches`                                                                                                                                               |
-| GitHub branch protection        | ⏳ Pending | Protect `master`: require PR, require status checks (build + type-check), no force push                                                                                             |
-| Sanity project                  | ✅ Done    | Project ID: `iux2cfuv` · Dataset: `production` · Credentials in `.env.local`                                                                                                        |
-| Neon Postgres                   | ✅ Done    | Project provisioned (ap-southeast-2) · Pooled + unpooled connections in `.env.local`                                                                                                |
-| Vercel project                  | ⏳ Pending | Connect GitHub repo. Add env vars from `.env.local.example`. Set production branch = `master`.                                                                                      |
-| Vercel env vars                 | ⏳ Pending | Add at minimum: `NEXT_PUBLIC_SANITY_PROJECT_ID=iux2cfuv`, `NEXT_PUBLIC_SANITY_DATASET=production`, `DATABASE_URL` (pooled), `SANITY_WEBHOOK_SECRET`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` |
-| Run Drizzle migrations          | ⏳ Pending | Neon is provisioned — ready to run. Use unpooled URL: `DATABASE_URL=$DATABASE_URL_UNPOOLED pnpm db:push`                                                                            |
+| Task                            | Status     | Notes                                                                                                                                                                                                                              |
+| ------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Register `nicotinepouch.co.nz`  | ⏳ Pending | Defensive redirect domain. Set up 301 to `nicotinepouches.co.nz` via Cloudflare page rule once registered.                                                                                                                         |
+| Cloudflare DNS for both domains | ⏳ Pending | A record → Vercel IP; CNAME www; SPF/DMARC TXT; see Section 3.2 of dev plan                                                                                                                                                        |
+| GitHub repo                     | ✅ Done    | Repo: `mjohnsonchung/nicotinepouches`                                                                                                                                                                                              |
+| GitHub branch protection        | ⏳ Pending | Protect `master`: require PR, require status checks (build + type-check), no force push                                                                                                                                            |
+| Sanity project                  | ✅ Done    | Project ID: `iux2cfuv` · Dataset: `production` · Credentials in `.env.local`                                                                                                                                                       |
+| Neon Postgres                   | ✅ Done    | Project provisioned (ap-southeast-2) · Pooled + unpooled connections in `.env.local`                                                                                                                                               |
+| Vercel project                  | ⏳ Pending | Connect GitHub repo. Add env vars from `.env.local.example`. Set production branch = `master`.                                                                                                                                     |
+| Vercel env vars                 | ⏳ Pending | Add at minimum: `NEXT_PUBLIC_SANITY_PROJECT_ID=iux2cfuv`, `NEXT_PUBLIC_SANITY_DATASET=production`, `DATABASE_URL` (pooled), `SANITY_WEBHOOK_SECRET`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` |
+| Run Drizzle migrations          | ⏳ Pending | Neon is provisioned — ready to run. Use unpooled URL: `DATABASE_URL=$DATABASE_URL_UNPOOLED pnpm db:push`                                                                                                                           |
 
 ---
 
