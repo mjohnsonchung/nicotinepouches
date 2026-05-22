@@ -1,6 +1,7 @@
 # pnpm 11 build script approvals.
 # These packages require native compilation (esbuild, sharp, unrs-resolver).
 allowBuilds:
+  '@sentry/cli': set this to true or false
   esbuild: true
   sharp: true
   unrs-resolver: true

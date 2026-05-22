@@ -1,5 +1,6 @@
 import path from 'path';
 
+import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -20,4 +21,22 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: 'anidealab',
+  project: 'javascript-nextjs',
+
+  // Suppress Sentry build output unless running in CI
+  silent: !process.env.CI,
+
+  // Upload more source maps for better stack traces
+  widenClientFileUpload: true,
+
+  // Route Sentry requests through /monitoring to avoid ad-blockers
+  tunnelRoute: '/monitoring',
+
+  // Remove Sentry logger statements from production bundle
+  disableLogger: true,
+
+  // Automatically instrument Vercel Cron Monitors
+  automaticVercelMonitors: true,
+});

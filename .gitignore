@@ -40,6 +40,10 @@ Thumbs.db
 # Migrations are committed; the meta dir is generated
 # lib/db/migrations/meta/ — do NOT gitignore migrations themselves
 
+# ─── Sentry ───────────────────────────────────────────────────────────────────
+.env.sentry-build-plugin
+sentry-wizard-installation-error-*.log
+
 # ─── Misc ─────────────────────────────────────────────────────────────────────
 *.log
 npm-debug.log*
