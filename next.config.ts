@@ -37,9 +37,10 @@ export default withSentryConfig(nextConfig, {
   // Route Sentry requests through /monitoring to avoid ad-blockers
   tunnelRoute: '/monitoring',
 
-  // Remove Sentry logger statements from production bundle
-  disableLogger: true,
-
-  // Automatically instrument Vercel Cron Monitors
-  automaticVercelMonitors: true,
+  webpack: {
+    // Remove Sentry logger statements from production bundle
+    treeshake: { removeDebugLogging: true },
+    // Automatically instrument Vercel Cron Monitors
+    automaticVercelMonitors: true,
+  },
 });
