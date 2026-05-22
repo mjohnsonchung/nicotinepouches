@@ -25,6 +25,9 @@ export default withSentryConfig(nextConfig, {
   org: 'anidealab',
   project: 'javascript-nextjs',
 
+  // Reads SENTRY_AUTH_TOKEN from env — required for source map uploads
+  ...(process.env.SENTRY_AUTH_TOKEN ? { authToken: process.env.SENTRY_AUTH_TOKEN } : {}),
+
   // Suppress Sentry build output unless running in CI
   silent: !process.env.CI,
 
